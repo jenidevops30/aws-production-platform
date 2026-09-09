@@ -1,0 +1,68 @@
+================================================================================
+INCIDENT REPORT: #001
+================================================================================
+Incident ID:    INCIDENT-001
+Severity:       LOW / NON-BLOCKING
+Component:      ACCESS / COMPUTE / AUTHENTICATION
+Target:         devops-portfolio-lab-ec2
+Reported Date:  2026-09-08
+
+--------------------------------------------------------------------------------
+1. SYMPTOM
+--------------------------------------------------------------------------------
+Initial SSH connection attempts to the newly provisioned EC2 application node
+failed with publickey rejection:
+
+$ ssh -i ~/.ssh/Jeni.pem ubuntu@54.236.188.6
+ubuntu@54.236.188.6: Permission denied (publickey).
+
+--------------------------------------------------------------------------------
+2. INVESTIGATION
+--------------------------------------------------------------------------------
+- Layer 3/4 (Network):
+  * Security group (devops-portfolio-lab-ec2-sg) verified: TCP/22 ingress open
+    strictly to administrator /32 CIDR.
+  * Public IPv4 address attached and reachable via ICMP/TCP handshake.
+  * AWS EC2 Console reported instance status: 2/2 checks passed.
+
+- Configuration & State Inspection:
+  * Inspected Terraform compute state:
+      $ terraform state show aws_instance.portfolio[0]
+  * Discovered:
+      key_name = null
+  * The instance was launched without associating the AWS EC2 Key Pair 'Jeni'.
+  * AWS cloud-init consequently did not inject the admin public key into
+    /home/ubuntu/.ssh/authorized_keys during initial bootstrap.
+
+--------------------------------------------------------------------------------
+3. ROOT CAUSE
+--------------------------------------------------------------------------------
+The 'key_name' attribute was omitted in the aws_instance resource block in
+infrastructure/compute/main.tf. The instance launched with default null key pair,
+preventing public-key authentication for the default 'ubuntu' administrative account.
+
+--------------------------------------------------------------------------------
+4. REMEDIATION
+--------------------------------------------------------------------------------
+1. Added explicit key_name declaration to infrastructure/compute/main.tf:
+     resource "aws_instance" "portfolio" {
+       ...
+       key_name = var.key_name
+       ...
+     }
+
+2. Re-applied Terraform compute layer:
+     $ terraform -chdir=infrastructure/compute apply -auto-approve
+
+--------------------------------------------------------------------------------
+5. VALIDATION & LESSON LEARNED
+--------------------------------------------------------------------------------
+- Re-tested SSH authentication:
+    $ ssh -i ~/.ssh/Jeni.pem ubuntu@54.236.188.6
+    Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-1017-aws x86_64)
+    Authenticated user: ubuntu | Status: SSH CONNECTION SUCCESSFUL
+
+- Engineering Takeaway:
+  All compute resource declarations in Infrastructure as Code (both static instances
+  and Launch Templates) must enforce explicit, validated key pair assignment before
+  initiating downstream configuration management and deployment stages.
