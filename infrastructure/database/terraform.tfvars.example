@@ -1,0 +1,19 @@
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+environment  = "lab"
+
+vpc_id = "vpc-0cf5fd62947dfa4e9"
+
+db_subnet_ids = [
+  "subnet-065d0b79269b37f7d",
+  "subnet-007a155c26a6b147f"
+]
+
+app_security_group_id = "sg-05ca8ca9955ca291a"
+
+db_name     = "portfolio"
+db_username = "admin"
+db_password = "DevOpsPlatform2026Lab!"
+
+instance_class    = "db.t4g.micro"
+allocated_storage = 20

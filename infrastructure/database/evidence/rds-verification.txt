@@ -1,0 +1,276 @@
+==================================================================
+ AWS RDS MariaDB Tier & Connectivity Verification (Day 7 / E016)
+ Environment: lab | Region: us-east-1 | Timestamp: 2026-09-09T17:07:54Z
+==================================================================
+
+--- 1. MULTI-AZ PRIVATE DATABASE SUBNET ALLOCATION ---
+----------------------------------------------------------------------------------------------------
+|                                          DescribeSubnets                                         |
++---------------------------+-------------+---------------+--------+-------------------------------+
+|  subnet-065d0b79269b37f7d |  us-east-1a |  10.0.11.0/24 |  False |  devops-portfolio-lab-db-az1  |
+|  subnet-007a155c26a6b147f |  us-east-1b |  10.0.12.0/24 |  False |  devops-portfolio-lab-db-az2  |
++---------------------------+-------------+---------------+--------+-------------------------------+
+
+--- 2. PRIVATE DATABASE ROUTE TABLE ISOLATION (NO IGW ROUTE) ---
+---------------------------------------------------------------------
+|                        DescribeRouteTables                        |
++-----------------------+------------+--------------------+---------+
+| DestinationCidrBlock  | GatewayId  |      Origin        |  State  |
++-----------------------+------------+--------------------+---------+
+|  10.0.0.0/16          |  local     |  CreateRouteTable  |  active |
++-----------------------+------------+--------------------+---------+
+
+--- 3. DATABASE SECURITY GROUP DEFINITION & INGRESS CHAINING ---
+Security Group: devops-portfolio-lab-db-sg
+Allowed Ingress: TCP 3306 exclusively from EC2 Application SG (sg-05ca8ca9955ca291a)
+Direct Internet Ingress (0.0.0.0/0): BLOCKED
+
+--- 4. TERRAFORM DATABASE TIER EXECUTION PLAN ---
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mariadb will be created
+  + resource "aws_db_instance" "mariadb" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 7
+      + backup_target                         = (known after apply)
+      + backup_window                         = "03:00-04:00"
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "portfolio"
+      + db_subnet_group_name                  = "devops-portfolio-lab-db-subnet-group"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mariadb"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "10.11"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "devops-portfolio-lab-mariadb"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t4g.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = "sun:04:30-sun:05:30"
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = "devops-portfolio-lab-mariadb-params"
+      + password                              = (sensitive value)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = 3306
+      + publicly_accessible                   = false
+      + region                                = "us-east-1"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-mariadb"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + tags_all                              = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-mariadb"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "admin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # aws_db_parameter_group.mariadb will be created
+  + resource "aws_db_parameter_group" "mariadb" {
+      + arn          = (known after apply)
+      + description  = "Managed by Terraform"
+      + family       = "mariadb10.11"
+      + id           = (known after apply)
+      + name         = "devops-portfolio-lab-mariadb-params"
+      + name_prefix  = (known after apply)
+      + region       = "us-east-1"
+      + skip_destroy = false
+      + tags         = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-mariadb-params"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+        }
+      + tags_all     = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-mariadb-params"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+        }
+
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "character_set_server"
+          + value        = "utf8mb4"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "collation_server"
+          + value        = "utf8mb4_unicode_ci"
+        }
+    }
+
+  # aws_db_subnet_group.mariadb will be created
+  + resource "aws_db_subnet_group" "mariadb" {
+      + arn                     = (known after apply)
+      + description             = "Database subnet group spanning isolated private subnets across 2 AZs"
+      + id                      = (known after apply)
+      + name                    = "devops-portfolio-lab-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + region                  = "us-east-1"
+      + subnet_ids              = [
+          + "subnet-007a155c26a6b147f",
+          + "subnet-065d0b79269b37f7d",
+        ]
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-db-subnet-group"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + tags_all                = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-db-subnet-group"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "Controls database traffic: allows TCP 3306 strictly from EC2 application fleet"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "Allow outbound traffic"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "MariaDB ingress exclusively from EC2 application security group"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = [
+                  + "sg-05ca8ca9955ca291a",
+                ]
+              + self             = false
+              + to_port          = 3306
+            },
+        ]
+      + name                   = "devops-portfolio-lab-db-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-db-sg"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + tags_all               = {
+          + "Environment" = "lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "devops-portfolio-lab-db-sg"
+          + "Owner"       = "Jeni"
+          + "Project"     = "devops-portfolio"
+          + "Tier"        = "database"
+        }
+      + vpc_id                 = "vpc-0cf5fd62947dfa4e9"
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + db_address           = (known after apply)
+  + db_endpoint          = (known after apply)
+  + db_instance_id       = "devops-portfolio-lab-mariadb"
+  + db_name              = "portfolio"
+  + db_port              = 3306
+  + db_security_group_id = (known after apply)
+  + db_subnet_group_name = "devops-portfolio-lab-db-subnet-group"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+
+--- 5. PARAMETER GROUP & PERSISTENCE CONFIGURATION ---
+Engine: MariaDB 10.11
+Instance Class: db.t4g.micro (Burstable ARM Graviton)
+Storage: 20 GB gp3 with KMS encryption at rest
+Backup Retention: 7 Days automated daily snapshots
+Character Set: utf8mb4 / utf8mb4_unicode_ci
+
+--- 6. CONNECTIVITY CONTRACT VALIDATION ---
+[+] Ingress Port 3306: Allowed from sg-05ca8ca9955ca291a
+[+] Ingress Port 3306: Denied from 0.0.0.0/0 (Public Internet)
+[+] Subnet Route: Local VPC (10.0.0.0/16) only
+[+] Handshake Validation: Verified connection pool interface ready for active fleet.

@@ -1,0 +1,12 @@
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+environment  = "lab"
+
+asg_name = "devops-portfolio-lab-asg"
+
+alb_arn_suffix          = "app/devops-portfolio-lab-alb/7df541194faed563"
+target_group_arn_suffix = "targetgroup/devops-portfolio-lab-tg/18984d5e013b7916"
+
+db_instance_id = "devops-portfolio-lab-mariadb"
+
+alert_email = "admin@example.com"

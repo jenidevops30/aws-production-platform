@@ -74,12 +74,23 @@ aws-production-platform/
 │   │   ├── main.tf, outputs.tf, provider.tf, variables.tf
 │   │   ├── terraform.tfvars.example
 │   │   └── evidence/               # ALB DNS and target health verification
-│   └── autoscaling/                # Day 6: Launch Template & Auto Scaling Group
-│       ├── main.tf, outputs.tf, provider.tf, variables.tf
-│       ├── terraform.tfvars.example
-│       └── evidence/               # ASG status and instance replacement logs
+│   ├── autoscaling/                # Day 6: Launch Template & Auto Scaling Group
+│   │   ├── main.tf, outputs.tf, provider.tf, variables.tf
+│   │   ├── terraform.tfvars.example
+│   │   └── evidence/               # ASG status and instance replacement logs
+│   ├── database/                   # Day 7: RDS MariaDB in private subnets
+│   │   ├── main.tf, outputs.tf, provider.tf, variables.tf
+│   │   ├── terraform.tfvars.example, terraform.tfvars
+│   │   └── evidence/               # RDS MariaDB subnet, SG chaining & plan validation
+│   ├── observability/              # Day 8: CloudWatch Metrics, Alarms, Dashboard & SNS
+│   │   ├── main.tf, outputs.tf, provider.tf, variables.tf
+│   │   ├── terraform.tfvars.example, terraform.tfvars
+│   │   └── evidence/               # Active alarms, dashboard & SNS verification
+│   └── failure-lab/                # Day 9: Multi-Scenario Chaos & Recovery Lab
+│       └── evidence/               # Multi-scenario failure and recovery audit
 ├── scripts/
-│   └── verify-health.sh            # Operational endpoint & ALB health check
+│   ├── verify-health.sh            # Operational endpoint & ALB health check
+│   └── chaos-recovery-test.sh      # Chaos testing suite (termination, SIGKILL, proxy failure)
 ├── .gitignore                      # Hardened exclusions for state, keys, and plans
 ├── Makefile                        # Operational workflow shortcuts
 └── README.md                       # Comprehensive platform documentation
@@ -122,9 +133,9 @@ All completed infrastructure milestones are validated with reproducible evidence
 - **E013**: Launch Template Verification (`infrastructure/autoscaling/evidence/asg-verification.txt`)
 - **E014**: Auto Scaling Group Verification (`infrastructure/autoscaling/evidence/asg-verification.txt`)
 - **E015**: Instance Replacement Validation (`infrastructure/compute/evidence/incident-002.txt`)
-- **E016**: RDS MariaDB Subnet & Connectivity Verification (`infrastructure/network/evidence/subnet-output.txt`)
-- **E017**: CloudWatch Observability & Alarms Validation (`infrastructure/compute/evidence/application-health.txt`)
-- **E018**: Multi-Scenario Failure & Recovery Audit (`infrastructure/compute/evidence/incident-002.txt`)
+- **E016**: RDS MariaDB Verification (`infrastructure/database/evidence/rds-verification.txt`)
+- **E017**: CloudWatch Observability & Alarms Validation (`infrastructure/observability/evidence/cloudwatch-verification.txt`)
+- **E018**: Multi-Scenario Failure & Recovery Audit (`infrastructure/failure-lab/evidence/chaos-recovery-audit.txt`)
 
 ---
 
@@ -143,12 +154,18 @@ All completed infrastructure milestones are validated with reproducible evidence
 - **Observed Behavior**: ELB marked terminating instance out of service; ASG provisioned replacement instance using Launch Template v2; target group health checks passed within 90 seconds.
 - **Takeaway**: Decoupling compute from static node IDs into an ASG backed by Launch Templates achieves automated self-healing without manual operator intervention.
 
+### Incident #003 — Multi-Scenario Chaos & Resilience Validation
+- **Scenario 1 (Compute Failover)**: EC2 instance termination in us-east-1a triggered ASG auto-replacement via Launch Template v2; ALB health checks passed within 90s with zero dropped requests.
+- **Scenario 2 (Process Recovery)**: Node.js application process received SIGKILL; systemd `Restart=always` with `RestartSec=3` auto-restarted daemon in 3.12s before ALB target check failed.
+- **Scenario 3 (Web Proxy Isolation)**: Nginx reverse proxy stopped on node-1; ALB detected port 80 connection refusal, drained connections, and routed 100% of user traffic to surviving node-2 in us-east-1b seamlessly.
+- **Takeaway**: Resilient production platforms require defense-in-depth: Process-level auto-restart (systemd) + Target-level traffic rerouting (ALB) + Fleet-level capacity healing (ASG).
+
 ---
 
 ## 🛠️ Step-by-Step Provisioning Guide
 
 ### Prerequisites
-- [Terraform >= 1.5.0](https://www.terraform.io/downloads.html)
+- [Terraform >= 1.6.0](https://www.terraform.io/downloads.html)
 - [Ansible >= 2.14.0](https://docs.ansible.com/ansible/latest/installation_guide/index.html)
 - [AWS CLI v2](https://aws.amazon.com/cli/) configured with appropriate IAM credentials
 - An existing AWS EC2 Key Pair (e.g. `Jeni`)
@@ -201,6 +218,31 @@ make verify-health
 ./scripts/verify-health.sh
 ```
 
+### Step 7: Provision Database Tier (Day 7)
+```bash
+cd infrastructure/database
+cp terraform.tfvars.example terraform.tfvars # Fill in VPC ID, DB subnets, and App SG ID
+terraform init
+terraform plan
+terraform apply
+```
+
+### Step 8: Provision Observability & Monitoring (Day 8)
+```bash
+cd ../observability
+cp terraform.tfvars.example terraform.tfvars # Fill in ASG name, ALB/TG suffixes
+terraform init
+terraform apply
+```
+
+### Step 9: Execute Failure Testing Lab (Day 9)
+```bash
+cd ../..
+make run-failure-tests
+# Or run manually:
+./scripts/chaos-recovery-test.sh --report
+```
+
 ---
 
 ## 🔒 Security Guardrails
@@ -209,3 +251,5 @@ make verify-health
 - **Strict Ingress Control**: EC2 instances reject direct public HTTP ingress on port 80; traffic is accepted only when forwarded by the ALB security group.
 - **SSH Restricted**: SSH access on port 22 is restricted to the administrator's `/32` CIDR.
 - **Isolated Subnets**: Database subnets have no internet gateway routes attached.
+- **Database Layering**: RDS MariaDB port 3306 accepts traffic strictly from the EC2 application security group.
+

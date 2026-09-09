@@ -1,0 +1,202 @@
+==================================================================
+ AWS CloudWatch Observability & Alarms Verification (Day 8 / E017)
+ Environment: lab | Region: us-east-1 | Timestamp: 2026-09-09T17:04:49Z
+==================================================================
+
+--- 1. ACTIVE CLOUDWATCH METRIC ALARMS ---
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "devops-portfolio-lab-alb-high-latency",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:390151765180:alarm:devops-portfolio-lab-alb-high-latency",
+            "AlarmDescription": "Alarms when 95th percentile target response latency exceeds 1.5 seconds",
+            "AlarmConfigurationUpdatedTimestamp": "2026-09-09T22:34:42.694000+05:30",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-09-09T22:34:42.694000+05:30",
+            "MetricName": "TargetResponseTime",
+            "Namespace": "AWS/ApplicationELB",
+            "ExtendedStatistic": "p95",
+            "Dimensions": [
+                {
+                    "Name": "LoadBalancer",
+                    "Value": "app/devops-portfolio-lab-alb/7df541194faed563"
+                },
+                {
+                    "Name": "TargetGroup",
+                    "Value": "targetgroup/devops-portfolio-lab-tg/18984d5e013b7916"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 2,
+            "Threshold": 1.5,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-09-09T22:34:42.694000+05:30"
+        },
+        {
+            "AlarmName": "devops-portfolio-lab-alb-target-5xx-errors",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:390151765180:alarm:devops-portfolio-lab-alb-target-5xx-errors",
+            "AlarmDescription": "Alarms immediately when backend targets respond with HTTP 5XX server errors",
+            "AlarmConfigurationUpdatedTimestamp": "2026-09-09T22:34:43.381000+05:30",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-09-09T22:34:43.381000+05:30",
+            "MetricName": "HTTPCode_Target_5XX_Count",
+            "Namespace": "AWS/ApplicationELB",
+            "Statistic": "Sum",
+            "Dimensions": [
+                {
+                    "Name": "LoadBalancer",
+                    "Value": "app/devops-portfolio-lab-alb/7df541194faed563"
+                },
+                {
+                    "Name": "TargetGroup",
+                    "Value": "targetgroup/devops-portfolio-lab-tg/18984d5e013b7916"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-09-09T22:34:43.381000+05:30"
+        },
+        {
+            "AlarmName": "devops-portfolio-lab-alb-unhealthy-hosts",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:390151765180:alarm:devops-portfolio-lab-alb-unhealthy-hosts",
+            "AlarmDescription": "Alarms when one or more backend EC2 targets fail health checks",
+            "AlarmConfigurationUpdatedTimestamp": "2026-09-09T22:34:43.364000+05:30",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-09-09T22:34:43.364000+05:30",
+            "MetricName": "UnHealthyHostCount",
+            "Namespace": "AWS/ApplicationELB",
+            "Statistic": "Maximum",
+            "Dimensions": [
+                {
+                    "Name": "TargetGroup",
+                    "Value": "targetgroup/devops-portfolio-lab-tg/18984d5e013b7916"
+                },
+                {
+                    "Name": "LoadBalancer",
+                    "Value": "app/devops-portfolio-lab-alb/7df541194faed563"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-09-09T22:34:43.364000+05:30"
+        },
+        {
+            "AlarmName": "devops-portfolio-lab-asg-high-cpu",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:390151765180:alarm:devops-portfolio-lab-asg-high-cpu",
+            "AlarmDescription": "Alarms when compute fleet average CPU exceeds 80% for 2 consecutive evaluation periods",
+            "AlarmConfigurationUpdatedTimestamp": "2026-09-09T22:34:43.383000+05:30",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-09-09T22:34:43.383000+05:30",
+            "MetricName": "CPUUtilization",
+            "Namespace": "AWS/EC2",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "AutoScalingGroupName",
+                    "Value": "devops-portfolio-lab-asg"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 2,
+            "Threshold": 80.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "missing",
+            "StateTransitionedTimestamp": "2026-09-09T22:34:43.383000+05:30"
+        },
+        {
+            "AlarmName": "devops-portfolio-lab-db-high-cpu",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:390151765180:alarm:devops-portfolio-lab-db-high-cpu",
+            "AlarmDescription": "Alarms when RDS MariaDB instance CPU utilization exceeds 80%",
+            "AlarmConfigurationUpdatedTimestamp": "2026-09-09T22:34:43.043000+05:30",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-09-09T22:34:43.043000+05:30",
+            "MetricName": "CPUUtilization",
+            "Namespace": "AWS/RDS",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "DBInstanceIdentifier",
+                    "Value": "devops-portfolio-lab-mariadb"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 2,
+            "Threshold": 80.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "missing",
+            "StateTransitionedTimestamp": "2026-09-09T22:34:43.043000+05:30"
+        }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+}
+
+--- 2. CENTRALIZED CLOUDWATCH DASHBOARD DEFINITION ---
+{
+    "DashboardArn": "arn:aws:cloudwatch::390151765180:dashboard/devops-portfolio-lab-dashboard",
+    "DashboardBody": "{\"widgets\":[{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"RequestCount\",\"LoadBalancer\",\"app/devops-portfolio-lab-alb/7df541194faed563\",{\"color\":\"#2ca02c\",\"period\":60,\"stat\":\"Sum\"}],[\".\",\"HTTPCode_Target_2XX_Count\",\".\",\".\",{\"color\":\"#1f77b4\",\"period\":60,\"stat\":\"Sum\"}],[\".\",\"HTTPCode_Target_5XX_Count\",\".\",\".\",{\"color\":\"#d62728\",\"period\":60,\"stat\":\"Sum\"}]],\"period\":60,\"region\":\"us-east-1\",\"stacked\":false,\"title\":\"ALB Request & HTTP Status Codes\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":0,\"y\":0},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"HealthyHostCount\",\"TargetGroup\",\"targetgroup/devops-portfolio-lab-tg/18984d5e013b7916\",\"LoadBalancer\",\"app/devops-portfolio-lab-alb/7df541194faed563\",{\"color\":\"#2ca02c\",\"period\":60,\"stat\":\"Minimum\"}],[\".\",\"UnHealthyHostCount\",\".\",\".\",\".\",\".\",{\"color\":\"#d62728\",\"period\":60,\"stat\":\"Maximum\"}]],\"period\":60,\"region\":\"us-east-1\",\"stacked\":false,\"title\":\"Target Group Host Health State\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":12,\"y\":0},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"TargetResponseTime\",\"TargetGroup\",\"targetgroup/devops-portfolio-lab-tg/18984d5e013b7916\",\"LoadBalancer\",\"app/devops-portfolio-lab-alb/7df541194faed563\",{\"color\":\"#ff7f0e\",\"period\":60,\"stat\":\"p95\"}],[\"...\",{\"color\":\"#1f77b4\",\"period\":60,\"stat\":\"Average\"}]],\"period\":60,\"region\":\"us-east-1\",\"stacked\":false,\"title\":\"Backend Target Latency (Average & p95)\",\"view\":\"timeSeries\",\"yAxis\":{\"left\":{\"min\":0}}},\"type\":\"metric\",\"width\":12,\"x\":0,\"y\":6},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/EC2\",\"CPUUtilization\",\"AutoScalingGroupName\",\"devops-portfolio-lab-asg\",{\"color\":\"#1f77b4\",\"period\":300,\"stat\":\"Average\"}],[\"AWS/RDS\",\"CPUUtilization\",\"DBInstanceIdentifier\",\"devops-portfolio-lab-mariadb\",{\"color\":\"#9467bd\",\"period\":300,\"stat\":\"Average\"}]],\"period\":300,\"region\":\"us-east-1\",\"stacked\":false,\"title\":\"Fleet & Database CPU Utilization\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":12,\"y\":6}]}",
+    "DashboardName": "devops-portfolio-lab-dashboard"
+}
+
+--- 3. SNS TOPIC FOR ALERT ROUTING ---
+{
+    "Attributes": {
+        "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__default_statement_ID\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Resource\":\"arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts\",\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"390151765180\"}}}]}",
+        "LambdaSuccessFeedbackSampleRate": "0",
+        "Owner": "390151765180",
+        "SubscriptionsPending": "0",
+        "TopicArn": "arn:aws:sns:us-east-1:390151765180:devops-portfolio-lab-alerts",
+        "EffectiveDeliveryPolicy": "{\"http\":{\"defaultHealthyRetryPolicy\":{\"minDelayTarget\":20,\"maxDelayTarget\":20,\"numRetries\":3,\"numMaxDelayRetries\":0,\"numNoDelayRetries\":0,\"numMinDelayRetries\":0,\"backoffFunction\":\"linear\"},\"disableSubscriptionOverrides\":false,\"defaultRequestPolicy\":{\"headerContentType\":\"text/plain; charset=UTF-8\"}}}",
+        "FirehoseSuccessFeedbackSampleRate": "0",
+        "SubscriptionsConfirmed": "0",
+        "SQSSuccessFeedbackSampleRate": "0",
+        "HTTPSuccessFeedbackSampleRate": "0",
+        "ApplicationSuccessFeedbackSampleRate": "0",
+        "DisplayName": "",
+        "SubscriptionsDeleted": "0"
+    }
+}
