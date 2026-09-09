@@ -1,8 +1,4 @@
-.PHONY: help fmt validate \
-        plan-network plan-compute plan-alb plan-asg plan-db plan-observability \
-        apply apply-network apply-compute apply-alb apply-asg apply-db apply-observability \
-        destroy destroy-all destroy-observability destroy-db destroy-asg destroy-alb destroy-compute destroy-network \
-        ansible-ping deploy-app verify-health run-failure-tests
+.PHONY: help fmt validate plan-network plan-compute plan-alb plan-asg plan-db plan-observability apply apply-network apply-compute apply-alb apply-asg apply-db apply-observability ansible-ping deploy-app verify-health run-failure-tests
 
 SHELL := /bin/bash
 
@@ -22,22 +18,13 @@ help:
 	@echo "  make plan-observability   Run terraform plan in infrastructure/observability"
 	@echo ""
 	@echo "Terraform Apply (-auto-approve):"
-	@echo "  make apply                Apply all infrastructure layers in forward dependency order"
+	@echo "  make apply                Apply all infrastructure layers in sequence"
 	@echo "  make apply-network        Apply infrastructure/network with -auto-approve"
 	@echo "  make apply-compute        Apply infrastructure/compute with -auto-approve"
 	@echo "  make apply-alb            Apply infrastructure/alb with -auto-approve"
 	@echo "  make apply-asg            Apply infrastructure/autoscaling with -auto-approve"
 	@echo "  make apply-db             Apply infrastructure/database with -auto-approve"
 	@echo "  make apply-observability  Apply infrastructure/observability with -auto-approve"
-	@echo ""
-	@echo "Terraform Destroy (-auto-approve):"
-	@echo "  make destroy              Tear down all infrastructure in reverse dependency order"
-	@echo "  make destroy-observability Destroy observability and CloudWatch alarms"
-	@echo "  make destroy-db           Destroy database tier (RDS MariaDB)"
-	@echo "  make destroy-asg          Destroy Auto Scaling Group and Launch Template"
-	@echo "  make destroy-alb          Destroy Application Load Balancer and Target Group"
-	@echo "  make destroy-compute      Destroy baseline EC2 instances"
-	@echo "  make destroy-network      Destroy VPC, subnets, route tables, and IGW"
 	@echo ""
 	@echo "Ansible Operations:"
 	@echo "  make ansible-ping         Test SSH connectivity to all webservers"
@@ -47,7 +34,6 @@ help:
 	@echo "  make verify-health        Test ALB endpoint and application health"
 	@echo "  make run-failure-tests    Execute multi-scenario chaos recovery test suite"
 
-# Formatting and validation
 fmt:
 	terraform -chdir=infrastructure/network fmt
 	terraform -chdir=infrastructure/compute fmt
@@ -83,7 +69,7 @@ plan-db:
 plan-observability:
 	terraform -chdir=infrastructure/observability plan
 
-# Apply targets (forward dependency order)
+# Apply targets (with -auto-approve)
 apply-network:
 	terraform -chdir=infrastructure/network apply -auto-approve
 
@@ -103,28 +89,6 @@ apply-observability:
 	terraform -chdir=infrastructure/observability apply -auto-approve
 
 apply: apply-network apply-compute apply-alb apply-asg apply-db apply-observability
-
-# Destroy targets (reverse dependency order)
-destroy-observability:
-	terraform -chdir=infrastructure/observability destroy -auto-approve
-
-destroy-db:
-	terraform -chdir=infrastructure/database destroy -auto-approve
-
-destroy-asg:
-	terraform -chdir=infrastructure/autoscaling destroy -auto-approve
-
-destroy-alb:
-	terraform -chdir=infrastructure/alb destroy -auto-approve
-
-destroy-compute:
-	terraform -chdir=infrastructure/compute destroy -auto-approve
-
-destroy-network:
-	terraform -chdir=infrastructure/network destroy -auto-approve
-
-destroy: destroy-observability destroy-db destroy-asg destroy-alb destroy-compute destroy-network
-destroy-all: destroy
 
 # Ansible deployment
 ansible-ping:
