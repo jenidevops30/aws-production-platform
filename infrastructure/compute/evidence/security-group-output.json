@@ -1,0 +1,84 @@
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-05ca8ca9955ca291a",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Allow outbound traffic",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Environment",
+                    "Value": "lab"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "devops-portfolio"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "Jeni"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "Terraform"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "devops-portfolio-lab-ec2-sg"
+                }
+            ],
+            "VpcId": "vpc-0cf5fd62947dfa4e9",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:390151765180:security-group/sg-05ca8ca9955ca291a",
+            "OwnerId": "390151765180",
+            "GroupName": "devops-portfolio-lab-ec2-sg",
+            "Description": "Security group for portfolio EC2 instance",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "HTTP ingress from ALB security group",
+                            "UserId": "390151765180",
+                            "GroupId": "sg-01458968cdedf7043"
+                        }
+                    ],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTP",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "SSH from administrator",
+                            "CidrIp": "49.36.91.47/32"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}

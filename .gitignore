@@ -1,0 +1,58 @@
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files (contain environment-specific IDs & IPs)
+# Keep .tfvars.example files committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Ignore override files as they are usually used only locally
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# Ignore terraform plan files
+*.tfplan
+**/tfplan
+
+# Private keys and certificates
+*.pem
+*.key
+*.crt
+*.id_rsa
+*.pub
+
+# Ansible local inventory and cache
+deployment/ansible/inventory.ini
+!deployment/ansible/inventory.ini.example
+*.retry
+.ansible/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

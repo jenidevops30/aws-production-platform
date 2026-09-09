@@ -1,0 +1,8 @@
+[webservers]
+portfolio-node-1 ansible_host=203.0.113.10
+portfolio-node-2 ansible_host=203.0.113.11
+
+[webservers:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=~/.ssh/your-ssh-key.pem
+ansible_python_interpreter=/usr/bin/python3

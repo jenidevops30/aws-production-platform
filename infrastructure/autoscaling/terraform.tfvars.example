@@ -1,0 +1,14 @@
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+environment  = "lab"
+
+vpc_id = "vpc-xxxxxxxxxxxxxxxxx"
+
+app_subnet_az1_id = "subnet-xxxxxxxxxxxxxxxxx"
+app_subnet_az2_id = "subnet-yyyyyyyyyyyyyyyyy"
+
+ec2_security_group_id = "sg-xxxxxxxxxxxxxxxxx"
+
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/devops-portfolio-lab-tg/xxxxxxxxxxxxxxxx"
+
+key_name = "your-ssh-key-name"

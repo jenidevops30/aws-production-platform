@@ -1,0 +1,13 @@
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+environment  = "lab"
+
+vpc_id = "vpc-xxxxxxxxxxxxxxxxx"
+app_subnet_ids = [
+  "subnet-xxxxxxxxxxxxxxxxx",
+  "subnet-yyyyyyyyyyyyyyyyy"
+]
+
+admin_cidr = "203.0.113.1/32"
+
+key_name = "your-ssh-key-name"

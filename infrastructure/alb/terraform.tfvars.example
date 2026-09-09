@@ -1,0 +1,13 @@
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+environment  = "lab"
+
+vpc_id = "vpc-xxxxxxxxxxxxxxxxx"
+
+public_subnet_ids = [
+  "subnet-xxxxxxxxxxxxxxxxx",
+  "subnet-yyyyyyyyyyyyyyyyy"
+]
+
+target_instance_id    = "i-xxxxxxxxxxxxxxxxx"
+ec2_security_group_id = "sg-xxxxxxxxxxxxxxxxx"

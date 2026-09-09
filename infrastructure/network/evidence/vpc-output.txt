@@ -1,0 +1,16 @@
+app_subnet_az1_id = "subnet-0c7b987f3489a5423"
+app_subnet_az2_id = "subnet-0c432e92d73b142bc"
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b",
+]
+db_subnet_az1_id = "subnet-065d0b79269b37f7d"
+db_subnet_az2_id = "subnet-007a155c26a6b147f"
+subnet_ids = [
+  "subnet-0c7b987f3489a5423",
+  "subnet-0c432e92d73b142bc",
+  "subnet-065d0b79269b37f7d",
+  "subnet-007a155c26a6b147f",
+]
+vpc_cidr = "10.0.0.0/16"
+vpc_id = "vpc-0cf5fd62947dfa4e9"
