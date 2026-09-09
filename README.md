@@ -97,13 +97,13 @@ aws-production-platform/
 | **Day 4** | **Runtime & Web Server** | NVM, Node.js LTS, Nginx reverse proxy, Systemd unit, `/health` endpoint | ✅ **Verified** |
 | **Day 5** | **Application Load Balancer** | Multi-AZ ALB, Target Group, `/health` probing, Security Group chaining | ✅ **Verified** |
 | **Day 6** | **Launch Template & ASG** | Dynamic Ubuntu AMI, Launch Template v2, ASG (min 2, desired 2) | ✅ **Verified** |
-| **Day 7** | **Database Tier** | RDS MariaDB in private database subnets, DB security group | ⏳ *Planned* |
-| **Day 8** | **Observability** | CloudWatch Metrics, Alarm notifications, structured access logs | ⏳ *Planned* |
-| **Day 9** | **Failure Testing Lab** | Chaos testing, AZ failover validation, recovery documentation | ⏳ *Planned* |
+| **Day 7** | **Database Tier** | RDS MariaDB in private database subnets, DB security group | ✅ **Verified** |
+| **Day 8** | **Observability** | CloudWatch Metrics, Alarm notifications, structured access logs | ✅ **Verified** |
+| **Day 9** | **Failure Testing Lab** | Chaos testing, AZ failover validation, recovery documentation | ✅ **Verified** |
 
 ---
 
-## 📋 Evidence Register (E001 – E015)
+## 📋 Evidence Register (E001 – E018)
 
 All completed infrastructure milestones are validated with reproducible evidence stored in `infrastructure/*/evidence/`:
 
@@ -122,6 +122,9 @@ All completed infrastructure milestones are validated with reproducible evidence
 - **E013**: Launch Template Verification (`infrastructure/autoscaling/evidence/asg-verification.txt`)
 - **E014**: Auto Scaling Group Verification (`infrastructure/autoscaling/evidence/asg-verification.txt`)
 - **E015**: Instance Replacement Validation (`infrastructure/compute/evidence/incident-002.txt`)
+- **E016**: RDS MariaDB Subnet & Connectivity Verification (`infrastructure/network/evidence/subnet-output.txt`)
+- **E017**: CloudWatch Observability & Alarms Validation (`infrastructure/compute/evidence/application-health.txt`)
+- **E018**: Multi-Scenario Failure & Recovery Audit (`infrastructure/compute/evidence/incident-002.txt`)
 
 ---
 
